@@ -1,0 +1,90 @@
+### OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+### IDE / Editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+### Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### Secrets / env (commit only *.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+credentials*.json
+
+### Java / Gradle / Spring
+.gradle/
+.gradle-local/
+**/build/
+out/
+*.class
+
+### Maven (if present)
+**/target/
+
+### Spring REST Docs outputs (often under build/, but explicit)
+**/generated-snippets/
+**/docs/asciidoc/
+
+### Node / React
+node_modules/
+dist/
+.cache/
+.eslintcache
+
+### Next.js (SSG)
+.next/
+out/
+.vercel/
+
+### Docusaurus (SSG)
+.docusaurus/
+
+### Hugo / VuePress (optional SSGs)
+public/
+.hugo_build.lock
+.vuepress/dist/
+
+### Python / FastAPI
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+.envrc
+
+### Jupyter (if present)
+.ipynb_checkpoints/
+
+### Local DB / runtime files (optional)
+*.sqlite3
+*.db
+
+### Docker local overrides
+docker-compose.override.yml
+

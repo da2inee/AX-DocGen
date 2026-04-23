@@ -1,0 +1,59 @@
+plugins {
+	id "java"
+	id "org.springframework.boot" version "3.4.4"
+	id "io.spring.dependency-management" version "1.1.7"
+	id "org.asciidoctor.jvm.convert" version "4.0.5"
+}
+
+group = "com.ax"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	snippetsDir = file("build/generated-snippets")
+}
+
+configurations {
+	asciidoctorExtensions
+}
+
+dependencies {
+	implementation "org.springframework.boot:spring-boot-starter-web"
+	implementation "org.springframework.boot:spring-boot-starter-validation"
+
+	testImplementation "org.springframework.boot:spring-boot-starter-test"
+	testImplementation "org.springframework.restdocs:spring-restdocs-mockmvc"
+
+	asciidoctorExtensions "org.springframework.restdocs:spring-restdocs-asciidoctor"
+}
+
+tasks.named("test") {
+	useJUnitPlatform()
+	outputs.dir snippetsDir
+}
+
+tasks.named("asciidoctor") {
+	configurations "asciidoctorExtensions"
+	inputs.dir snippetsDir
+	dependsOn tasks.named("test")
+	attributes(
+		"snippets": snippetsDir
+	)
+}
+
+tasks.named("bootJar") {
+	dependsOn tasks.named("asciidoctor")
+	from("${tasks.named("asciidoctor").get().outputDir}") {
+		into "static/docs"
+	}
+}
+
