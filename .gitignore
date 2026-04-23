@@ -39,6 +39,10 @@ credentials*.json
 out/
 *.class
 
+### Local gradle bootstrap (do not commit)
+gradle-*-bin.zip
+gradle-*/
+
 ### Maven (if present)
 **/target/
 

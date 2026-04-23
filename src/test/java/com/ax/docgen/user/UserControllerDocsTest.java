@@ -82,5 +82,25 @@ class UserControllerDocsTest {
 				)
 			));
 	}
+
+	@Test
+	void listUsers_documentsResponse() throws Exception {
+		String body = this.objectMapper.writeValueAsString(new CreateUserRequest("Dain", "dain@example.com"));
+		this.mockMvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON).content(body))
+			.andExpect(status().isCreated());
+
+		this.mockMvc.perform(get("/api/users"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$[0].id").isNotEmpty())
+			.andDo(document("users-list",
+				preprocessRequest(prettyPrint()),
+				preprocessResponse(prettyPrint()),
+				responseFields(
+					fieldWithPath("[].id").description("사용자 ID"),
+					fieldWithPath("[].name").description("사용자 이름"),
+					fieldWithPath("[].email").description("사용자 이메일")
+				)
+			));
+	}
 }
 
